@@ -603,7 +603,9 @@ func NewWoxSetting(store *WoxSettingStore) *WoxSetting {
 		CloudSyncCrossPlatformLauncherHotkeys: NewWoxSettingValue(store, cloudsync.CrossPlatformLauncherHotkeysSetting, false),
 		HiddenPluginStores:                    NewWoxSettingValue(store, "HiddenPluginStores", []string{}),
 		EnableAutoBackup:                      NewWoxSettingValue(store, "EnableAutoBackup", true),
-		EnableAutoUpdate:                      NewWoxSettingValue(store, "EnableAutoUpdate", true),
+		// Auto update stays off by default so self-built binaries from this
+		// branch never replace themselves with release-channel builds.
+		EnableAutoUpdate:                      NewWoxSettingValue(store, "EnableAutoUpdate", false),
 		ReleaseChannel:                        NewWoxSettingValueWithValidator(store, "ReleaseChannel", ReleaseChannelStable, IsValidReleaseChannel),
 		LastWindowPosition:                    NewLocalWoxSettingValue(store, "LastWindowPosition", SavedWindowPosition{}),
 		LastWindowX:                           NewLocalWoxSettingValue(store, "LastWindowX", -1),
