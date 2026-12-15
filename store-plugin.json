@@ -1552,8 +1552,8 @@
     "Id": "9d7b4e96-a81d-44a3-a75a-bc828cf5668e",
     "Name": "i18n:plugin_name",
     "Author": "Myraxion",
-    "Version": "1.3.0",
-    "MinWoxVersion": "2.4.2",
+    "Version": "1.4.0",
+    "MinWoxVersion": "2.5.2",
     "Runtime": "python",
     "Description": "i18n:plugin_description",
     "IconUrl": "https://raw.githubusercontent.com/Myraxion/Wox.Plugin.Linkding/main/images/app.svg",
@@ -1568,19 +1568,28 @@
       "Linux"
     ],
     "DateCreated": "2026-09-05 22:20:00",
-    "DateUpdated": "2026-12-12 13:30:00",
+    "DateUpdated": "2026-12-15 09:32:35",
     "I18n": {
       "en_US": {
+        "plugin_description": "Search, save, and manage bookmarks from your Linkding instance",
         "plugin_name": "Linkding",
-        "plugin_description": "Search, save, and manage bookmarks from your Linkding instance"
+        "widget_bookmarks_name": "Linkding Bookmarks"
       },
       "zh_CN": {
+        "plugin_description": "在 Linkding 中搜索、保存和管理书签",
         "plugin_name": "Linkding",
-        "plugin_description": "在 Linkding 中搜索、保存和管理书签"
+        "widget_bookmarks_name": "Linkding 书签"
       }
     },
     "StarCount": 0,
-    "DownloadCount": 2274
+    "DownloadCount": 2274,
+    "Widgets": [
+      {
+        "Id": "bookmarks-list",
+        "Name": "i18n:widget_bookmarks_name",
+        "Template": "list"
+      }
+    ]
   },
   {
     "Id": "35E4296B-89E2-492E-977B-0120ECCB5C95",
@@ -2206,7 +2215,7 @@
     "Id": "44ebc063-a997-473b-a70e-885fa28170ee",
     "Name": "Nbnhhsh",
     "Author": "dragonish",
-    "Version": "2.0.0",
+    "Version": "2.0.1",
     "MinWoxVersion": "2.5.2",
     "Runtime": "wasm",
     "Description": "「能不能好好说话？」拼音首字母缩写翻译工具",
@@ -2222,7 +2231,7 @@
       "Darwin"
     ],
     "DateCreated": "2026-10-13 21:19:11",
-    "DateUpdated": "2026-12-14 15:55:08",
+    "DateUpdated": "2026-12-14 15:40:33",
     "StarCount": 0,
     "DownloadCount": 1640,
     "Permissions": {
@@ -3621,7 +3630,7 @@
     "Id": "83303aa5-2241-4805-9fb2-beec03f5a76c",
     "Name": "i18n:plugin_name",
     "Author": "Tyarel8",
-    "Version": "1.1.0",
+    "Version": "1.4.0",
     "MinWoxVersion": "2.5.2",
     "Runtime": "nodejs",
     "Description": "i18n:plugin_description",
@@ -3637,7 +3646,7 @@
       "Linux"
     ],
     "DateCreated": "2026-12-13 17:56:25",
-    "DateUpdated": "2026-12-13 16:54:57",
+    "DateUpdated": "2026-12-14 15:00:30",
     "I18n": {
       "en_US": {
         "plugin_name": "Lua Scripts",
@@ -4066,4 +4075,5 @@
     }
   }
 ]
+
 
