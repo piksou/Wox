@@ -45,6 +45,13 @@
   - 更新检查始终执行（移除 `EnableAutoUpdate` 门控；本 fork 的检查无副作用，只为驱动提示）。
   - 发现上游新版本时不再自动下载：改为通过 `util/notifier` 提示一次“上游 Wox 发布了新版本，请自行合并上游更改并重新编译”。每个上游版本只提示一次，已提示的版本号记录在 Wox 数据目录 `updates/upstream_notified_version.txt`。
   - `ApplyUpdate` 顶部直接返回错误；`downloadUpdate` 与各平台更新实现保留但已无调用路径。自构建版本绝不自动下载/替换为官方安装包。
-- 版本号纪律：`wox.core/updater/version.go` 的 `CURRENT_VERSION` 必须与所基于的上游 release 版本完全一致（当前 `2.4.8`），不得加 `-fork` 之类的后缀，否则 semver 比较无法正确检测官方新版本。同步上游时更新该常量，release tag 也使用同一版本号（如 `v2.4.8`）。
+- 版本号纪律：`wox.core/updater/version.go` 的 `CURRENT_VERSION` 必须与所基于的上游 release 版本完全一致（当前 `2.5.2`），不得加 `-fork` 之类的后缀，否则 semver 比较无法正确检测官方新版本。同步上游时更新该常量，release tag 也使用同一版本号（如 `v2.5.2`）。
 - `wox.core/setting/wox_setting.go`：`EnableAutoUpdate` 默认值 `true` → `false`（该设置现在只影响 update 插件 UI 展示，不再门控更新检查）。
 - 合并上游注意：`updater.go` 的三处 fork 改动（门控移除、`downloadUpdate` 调用替换为 `notifyUpstreamReleaseOnce`、`ApplyUpdate` 守卫）需保留。
+
+## 5. 上游 API 适配（合并上游时的语义级修改，文本合并不可见）
+
+这些不是独立功能，而是 fork 定制代码对上游 API 变更的跟进。上游此类重命名不产生合并冲突，必须按符号逐个核对（见同步流程的“上游 API 变更检查”），否则 CI 编译失败。
+
+- `wox.core/updater/updater.go`（2026-12-16，上游 936d1c6dc 重命名通知 API）：`notifier.Notify(icon, msg)` → `notifier.ShowToastAsync(ctx, notifier.Toast{Message: ...})`。`Toast.Icon` 为 nil 时 `ShowToast` 默认使用 Wox 品牌图标，与旧 `Notify` 行为一致。
+- 历史（已解决，fork 无需改动）：`cmd/ghosttybuild` 在 Windows CI 上曾因 GNU tar 把 `C:\` 路径当远程主机名而失败，fork 曾短暂改为标准库进程内解压；上游已在 33d18f03f 自行修复（`tarExecutable` 优先使用 System32 的 bsdtar，附单测），fork 补丁已丢弃，采用上游实现。zig 探测 pkg-config 失败的日志属正常回退，可忽略。

@@ -69,3 +69,4 @@ wox.core/.build/diagnostics/
 .build
 .pnpm-store/
 target/
+UPSTREAM_SYNC_REPORT.md
