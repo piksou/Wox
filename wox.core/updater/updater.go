@@ -532,7 +532,7 @@ func notifyUpstreamReleaseOnce(ctx context.Context, latestVersion string) {
 		return
 	}
 
-	notifier.Notify(nil, fmt.Sprintf("上游 Wox 发布了新版本 v%s。本分支为自构建版本，不会自动更新：请合并上游更改并重新编译，并保持 CURRENT_VERSION 与上游版本一致。", latestVersion))
+	notifier.ShowToastAsync(ctx, notifier.Toast{Message: fmt.Sprintf("上游 Wox 发布了新版本 v%s。本分支为自构建版本，不会自动更新：请合并上游更改并重新编译，并保持 CURRENT_VERSION 与上游版本一致。", latestVersion)})
 
 	if err := os.MkdirAll(filepath.Dir(file), 0755); err != nil {
 		util.GetLogger().Warn(ctx, fmt.Sprintf("failed to create updates directory for upstream version marker: %v", err))
