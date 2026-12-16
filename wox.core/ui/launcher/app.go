@@ -2025,6 +2025,7 @@ func (a *App) onKey(event woxui.KeyEvent) bool {
 			}
 			return true
 		}
+	}
 	// Handle the hold state before feature-local handlers can consume the key.
 	if a.quickSelect.onQuickSelectKey(event) {
 		return true
