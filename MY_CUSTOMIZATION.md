@@ -54,4 +54,3 @@
 这些不是独立功能，而是 fork 定制代码对上游 API 变更的跟进。上游此类重命名不产生合并冲突，必须按符号逐个核对（见同步流程的“上游 API 变更检查”），否则 CI 编译失败。
 
 - `wox.core/updater/updater.go`（2026-12-16，上游 936d1c6dc 重命名通知 API）：`notifier.Notify(icon, msg)` → `notifier.ShowToastAsync(ctx, notifier.Toast{Message: ...})`。`Toast.Icon` 为 nil 时 `ShowToast` 默认使用 Wox 品牌图标，与旧 `Notify` 行为一致。
-- 历史（已解决，fork 无需改动）：`cmd/ghosttybuild` 在 Windows CI 上曾因 GNU tar 把 `C:\` 路径当远程主机名而失败，fork 曾短暂改为标准库进程内解压；上游已在 33d18f03f 自行修复（`tarExecutable` 优先使用 System32 的 bsdtar，附单测），fork 补丁已丢弃，采用上游实现。zig 探测 pkg-config 失败的日志属正常回退，可忽略。
